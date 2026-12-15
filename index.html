@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEXORA — веб-студия</title>
+<meta name="description" content="NEXORA делает сайты, лендинги и Telegram-ботов. Полка проектов студии.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141312'/%3E%3Cpath d='M10 23V9l12 14V9' fill='none' stroke='%23FF5A36' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/cormorant-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shots/fll-dark.webp" as="image" fetchpriority="high">
+<style>
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-cyr.woff2) format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-lat.woff2) format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;src:url(fonts/manrope-cyr.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;src:url(fonts/manrope-lat.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --bg:#141312; --bg-2:#1C1A18; --paper:#F2EDE4; --ink:#141312; --muted:#8C857A;
+  --accent:#FF5A36; --accent-2:#E8C36A; --rule:rgba(242,237,228,.22);
+  --accent-ink:#B83A1E;   /* коралл для текста на светлом листе: контраст 4.9:1 */
+  --muted-ink:#6B645A;    /* второстепенный текст на листе */
+  --rule-ink:rgba(20,19,18,.22);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --serif:Cormorant,'Cormorant Garamond',Georgia,serif;
+  --sans:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --H:min(46vh,31vw);
+  --t-fast:.18s; --t:.35s; --t-slow:.5s;   /* три длительности на весь сайт */
+  --top:84px;
+}
+@media (max-width:767px){:root{--H:min(62vw,40svh);--top:64px}}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--paper);font-family:var(--sans);overflow:hidden;user-select:none;-webkit-user-select:none;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+
+.lbl{font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.box{display:inline-flex;align-items:center;height:22px;padding:0 9px;border:1px solid var(--rule);white-space:nowrap;position:relative}
+.box::before{content:"";position:absolute;inset:-11px -4px}  /* область нажатия 44 px */
+
+/* ---------- шапка ---------- */
+.top{position:fixed;inset:0 0 auto;height:84px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;z-index:30}
+.logo{font:700 18px/1 var(--sans);letter-spacing:.28em;margin-right:-.28em;color:var(--accent)}
+.cta{border-color:var(--accent);color:var(--accent);transition:background-color var(--t) var(--ease),color var(--t) var(--ease)}
+.cta:hover{background:var(--accent);color:var(--ink)}
+.cta .short{display:none}
+.tagline{position:fixed;left:50%;top:calc((50% - var(--H)*.62 + var(--top))/2);transform:translate(-50%,-50%);margin:0;width:max-content;max-width:calc(100vw - 32px);text-align:center;text-wrap:balance;
+  font:500 clamp(22px,3.6vh,40px)/1.15 var(--serif);color:var(--paper);z-index:20;pointer-events:none}
+.tagline span{display:block;margin-top:12px;font:500 14px/1.3 var(--sans);letter-spacing:.06em;color:var(--muted)}
+.tagline b{font-weight:600;color:var(--accent-2)}
+
+/* ---------- табы ---------- */
+.shelf{position:fixed;left:0;right:0;top:calc(50% - var(--H)/2 - 40px);height:calc(var(--H) + 80px);perspective:2200px;perspective-origin:50% 50%;touch-action:pan-y;z-index:10}
+.stage{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;z-index:1}
+.shelf::before,.shelf::after{content:"";position:absolute;top:0;bottom:0;width:min(16vw,220px);z-index:2;pointer-events:none}
+.shelf::before{left:0;background:linear-gradient(90deg,var(--bg) 12%,rgba(20,19,18,0))}
+.shelf::after{right:0;background:linear-gradient(-90deg,var(--bg) 12%,rgba(20,19,18,0))}
+.tape{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;top:calc(var(--h)*-.5);height:var(--h);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px;overflow:hidden}
+.face::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--shade,0);pointer-events:none}
+
+.sp{width:var(--ws);left:calc(var(--ws)*-.5);transform:translateZ(calc(var(--d)/2));
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:calc(var(--h)*.03);padding:calc(var(--h)*.05) 0 calc(var(--h)*.045);
+  background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.32)),var(--book)}
+.sp.dark{--book:#24201c;--gild:var(--accent-2);color:var(--paper)}
+.sp.light{--book:#E9E2D5;--gild:#8F6E22;color:var(--ink)}
+.sp.ink{--book:#0c0c0e;--gild:rgba(242,237,228,.5);color:var(--paper)}
+.sp-band{flex:none;width:72%;height:calc(var(--h)*.012);border-top:1px solid var(--gild);border-bottom:1px solid var(--gild);opacity:.8}
+.sp-title{flex:1;min-height:0;writing-mode:vertical-rl;transform:rotate(180deg);font:600 calc(var(--h)*.07)/1 var(--serif);white-space:nowrap;letter-spacing:.02em;text-align:center}
+.sp-vol{flex:none;font:600 calc(var(--h)*.058)/1 var(--serif);color:var(--gild)}
+.sp.ghost,.cv.ghost{background:transparent;border:1px dashed rgba(242,237,228,.3);box-shadow:none}
+.sp.ghost .sp-title{color:rgba(242,237,228,.55)}
+.sp.ghost .sp-vol{color:rgba(242,237,228,.55);font-family:var(--sans);font-weight:400}
+
+/* страница под обложкой: её видно, когда книга открывается */
+.pg{width:var(--d);left:calc(var(--d)*-.5);transform:rotateY(90deg) translateZ(calc(var(--ws)/2 - 2px));background:var(--paper);color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--h)*.03);text-align:center}
+.pg-t{font:600 calc(var(--h)*.075)/1 var(--serif)}
+.pg .lbl{font-size:max(9px,calc(var(--h)*.026));color:var(--muted-ink)}
+
+.cv{width:var(--d);left:calc(var(--d)*-.5);transform:rotateY(90deg) translateZ(calc(var(--ws)/2));box-shadow:0 30px 60px -28px rgba(0,0,0,.7);
+  display:flex;flex-direction:column;padding:calc(var(--h)*.05) calc(var(--h)*.045) calc(var(--h)*.05) calc(var(--h)*.075);gap:calc(var(--h)*.03)}
+.cv .lbl{font-size:max(9px,calc(var(--h)*.026));letter-spacing:.08em}
+.cv .y-btn{font-size:max(11px,calc(var(--h)*.03))}
+.cv-row:last-child{transition:none}
+.cv-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cv-num{color:var(--accent-2)}
+.cv-title{font:600 calc(var(--h)*.082)/.98 var(--serif);letter-spacing:-.005em}
+.cv.ink{background:#0c0c0e;color:var(--paper);border:1px solid rgba(242,237,228,.1)}
+.cv.ink .cv-num{color:var(--paper);opacity:.7}
+.cv.ink .cv-row:last-child{color:var(--muted)}
+.cv.dark::before,.cv.light::before,.cv.ink::before{content:"";position:absolute;left:calc(var(--h)*.032);top:0;bottom:0;width:2px;background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(255,255,255,.08));pointer-events:none}
+.cv.dark{background:var(--bg-2);color:var(--paper);border:1px solid var(--rule)}
+.cv.light{background:var(--paper);color:var(--ink)}
+.cv.light .cv-num{color:#8F6E22}
+.cv.dark .cv-row:last-child{color:var(--muted)}
+.cv.light .cv-row:last-child{color:var(--muted-ink)}
+.win{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:3px;overflow:hidden;border:1px solid rgba(242,237,228,.14);background:#0d0c0b}
+.cv.light .win{border-color:var(--rule-ink)}
+.bar{height:calc(var(--h)*.06);flex:none;display:flex;align-items:center;gap:calc(var(--h)*.012);padding:0 calc(var(--h)*.022);background:#262320}
+.cv.light .bar{background:#E4DDD1}
+.bar i{width:calc(var(--h)*.014);height:calc(var(--h)*.014);border-radius:50%;background:rgba(242,237,228,.32)}
+.cv.light .bar i{background:rgba(20,19,18,.28)}
+.cv.mob .win{width:calc(var(--h)*.27);align-self:center;border-radius:calc(var(--h)*.035);border-width:calc(var(--h)*.008);border-color:#2a2724}
+.cv.mob .bar{display:none}
+.win img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+
+.cv.ghost{justify-content:flex-end;gap:calc(var(--h)*.035);padding:calc(var(--h)*.07)}
+.y-big{font:600 calc(var(--h)*.098)/.98 var(--serif);letter-spacing:-.01em;color:var(--paper)}
+.y-niche{color:var(--muted);line-height:1.35!important}
+.y-btn{align-self:flex-start;display:inline-flex;align-items:center;height:max(18px,calc(var(--h)*.058));padding:0 calc(var(--h)*.026);background:var(--accent);color:var(--ink)}
+
+/* доска и подставка */
+.plank{position:absolute;left:0;right:0;top:calc(50% + var(--H)*.5);height:max(8px,calc(var(--H)*.028));z-index:0;pointer-events:none;
+  background:linear-gradient(#2c2824,#1f1c19);border-top:1px solid rgba(242,237,228,.12);box-shadow:0 26px 40px -18px rgba(0,0,0,.75);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.bookend{position:absolute;left:0;top:0;width:calc(var(--h)*.018);height:calc(var(--h)*.56);margin:calc(var(--h)*-.28) 0 0 calc(var(--h)*-.009);
+  background:linear-gradient(90deg,#4a443d,#2e2a26);border-radius:1px;pointer-events:none}
+.flat .plank{display:none}
+
+/* ---------- подпись ---------- */
+.caption{position:fixed;left:50%;top:calc(50% + var(--H)/2 + 46px);transform:translateX(-50%);display:grid;gap:9px;justify-items:center;pointer-events:none;z-index:20}
+.mask{display:grid;overflow:hidden;width:min(92vw,760px);text-align:center}
+.mask > span{grid-area:1/1;display:block}
+.c-title{font:500 34px/1.12 var(--serif);padding-bottom:.06em}
+.c-sub{color:var(--accent);line-height:1.3}
+.c-year{font:500 12px/1.3 var(--sans);letter-spacing:.08em;color:var(--muted)}
+
+/* ---------- стрелки, «Смотреть», подвал ---------- */
+.arrow{position:fixed;top:calc(50% + var(--H)/2 + 40px);width:44px;height:44px;display:grid;place-items:center;z-index:25;color:var(--paper);transition:color var(--t) var(--ease)}
+.arrow:hover{color:var(--accent)}
+.arrow:disabled{opacity:.25;pointer-events:none}
+.arrow.prev{left:20px}.arrow.next{right:20px}
+.play{position:fixed;left:0;top:0;height:44px;margin:-22px 0 0 -22px;padding:0 18px 0 16px;border-radius:22px;border:1px solid var(--accent);background:rgba(20,19,18,.82);
+  display:flex;align-items:center;gap:10px;color:var(--accent);z-index:25;transform:scale(0);transform-origin:22px 50%;transition:opacity var(--t) var(--ease)}
+.play.under{opacity:0}
+.play::before{content:"";flex:none;width:0;height:0;border-left:10px solid var(--accent);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.hint{display:none;position:fixed;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom));margin:0;text-align:center;color:var(--muted);z-index:20;pointer-events:none;transition:opacity var(--t) var(--ease)}
+.hint.gone{opacity:0}
+.foot{position:fixed;left:32px;right:32px;bottom:26px;display:flex;justify-content:space-between;color:var(--muted);z-index:20}
+.foot nav{display:flex;gap:6px}
+.foot nav[hidden]{display:none}
+.k-url[hidden]{display:none}
+.foot a{color:var(--paper);transition:color var(--t) var(--ease)}
+.foot a:hover{color:var(--accent)}
+
+/* ---------- курсор ---------- */
+.cur{position:fixed;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;z-index:100;pointer-events:none;display:none}
+@media (pointer:fine){
+  html,body,button,a,.tape,input,label{cursor:none}
+  .cur{display:block}
+  .sheet input[type=text],.sheet textarea{cursor:text}
+}
+.cur .ring{position:absolute;inset:0;border:1px solid var(--paper);border-radius:50%;transition:transform var(--t-slow) var(--ease),background-color var(--t) var(--ease),border-color var(--t) var(--ease)}
+.cur .dot{position:absolute;left:26px;top:26px;width:6px;height:6px;border-radius:50%;background:var(--paper);transition:transform var(--t) var(--ease)}
+.cur .cl{position:absolute;inset:0;display:grid;place-items:center;font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  transform:scale(0);transition:transform var(--t-slow) var(--ease)}
+.cur.spine .ring{transform:scale(.72)}
+.cur.btn .ring{transform:scale(.55)}.cur.btn .dot{transform:scale(0)}
+.cur.open .ring{transform:scale(1.75);background:var(--accent);border-color:var(--accent)}
+.cur.open .dot{transform:scale(0)}.cur.open .cl{transform:scale(1)}
+.cur.ink .ring{border-color:var(--ink)}.cur.ink .dot{background:var(--ink)}
+
+/* ---------- зерно ---------- */
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;mix-blend-mode:soft-light;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- лист ---------- */
+.sheet{position:fixed;inset:0;z-index:60;background:var(--paper);color:var(--ink);visibility:hidden;overflow-y:auto;overscroll-behavior:contain;user-select:text;-webkit-user-select:text}
+.sheet.on{visibility:visible}
+.sheet-top{position:sticky;top:0;height:84px;display:grid;place-items:center;background:var(--paper);z-index:2}
+.sheet-top .logo{font-size:16px}
+.close{position:absolute;left:32px;top:31px;border-color:var(--rule-ink)}
+.sheet .box{border-color:var(--rule-ink)}
+.m{overflow:hidden;padding:2px 3px 3px;margin:-2px -3px -3px}
+.m > *{display:block}
+.sheet[data-view=case] .lead,.sheet[data-view=form] .case{display:none}
+
+.case{display:grid;grid-template-columns:minmax(300px,.7fr) 1.6fr;gap:40px 4vw;padding:16px 4vw 56px 5vw;min-height:calc(100% - 84px);align-items:center;align-content:center}
+.case-text{max-width:440px;display:flex;flex-direction:column;gap:16px}
+.k-sub{color:var(--accent-ink)}
+.k-title{font:600 clamp(40px,4.2vw,68px)/1 var(--serif);letter-spacing:-.02em;margin:0}
+.k-meta{color:var(--muted-ink);line-height:1.4}
+.k-task{font:500 16px/1.55 var(--sans);max-width:40ch;margin:0}
+.k-done{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.k-done .lbl{color:var(--muted-ink);margin-bottom:3px}
+.k-li{font:500 15px/1.4 var(--sans);display:flex;gap:12px}
+.k-li::before{content:"";flex:none;width:14px;height:1.5px;background:var(--accent);margin-top:.7em}
+.k-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:1px solid var(--ink);transition:background-color var(--t) var(--ease),color var(--t) var(--ease),border-color var(--t) var(--ease)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.fill{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.btn.fill:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* разворот: монитор с десктопной версией, телефон внахлёст */
+.case > *{min-width:0}
+.stagebox{display:flex;flex-direction:column;gap:20px;min-width:0}
+.rig{position:relative;padding:0 10% 6% 0}
+.monitor{background:#141312;padding:10px 10px 12px;border-radius:14px;box-shadow:0 40px 80px -40px rgba(20,19,18,.55)}
+.mon-bar{height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#24211e;border-radius:6px 6px 0 0;color:rgba(242,237,228,.62)}
+.mon-bar i{flex:none;width:8px;height:8px;border-radius:50%;background:rgba(242,237,228,.2)}
+.mon-addr{margin-left:12px;font:500 12px/1 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mon-screen{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0f0e0d;border-radius:0 0 6px 6px}
+.mon-shot{display:block;width:100%;height:auto}
+.mon-neck{width:9%;height:28px;margin:0 auto;background:linear-gradient(90deg,#1b1917,#2b2825,#1b1917)}
+.mon-base{width:26%;height:8px;margin:0 auto;border-radius:4px 4px 2px 2px;background:#1f1d1a;box-shadow:0 14px 24px -10px rgba(20,19,18,.5)}
+.rig .phone{position:absolute;right:0;bottom:0;height:68%;padding:7px;border-radius:30px;box-shadow:0 34px 60px -22px rgba(20,19,18,.65)}
+.rig .screen{border-radius:24px}
+.toggles{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.seg{display:flex;align-items:center;gap:4px}
+.seg > .lbl{color:var(--muted-ink);margin-right:8px}
+.seg button{height:32px;padding:0 12px;border:1px solid var(--rule-ink);font:500 13px/1 var(--sans);transition:background-color var(--t) var(--ease),color var(--t) var(--ease),border-color var(--t) var(--ease)}
+.seg button:hover{border-color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.seg button:focus-visible,.pgb:focus-visible{outline:1px solid var(--accent-ink);outline-offset:3px}
+.pages{grid-column:1/-1;display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:1px solid var(--rule-ink)}
+.pages-head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding-top:16px}
+.pages-head .lbl{color:var(--muted-ink)}
+.pages-note{font:500 13px/1.4 var(--sans);color:var(--muted-ink)}
+.pages-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.pgb{display:flex;flex-direction:column;gap:8px;text-align:left;min-width:0}
+.pgb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#e4ddd0;outline:1px solid var(--rule-ink);transition:outline-color var(--t) var(--ease),opacity var(--t) var(--ease)}
+.pgb span{font:500 13px/1.3 var(--sans)}
+.pgb:not(:disabled):hover img{outline-color:var(--ink)}
+.pgb[aria-current=true] img{outline:2px solid var(--ink)}
+.pgb:disabled{cursor:default}
+.pgb:disabled img,.pgb:disabled span{opacity:.35}
+/* разворот бота: два экрана мини-приложения внахлёст, лента экранов */
+.tg{display:none;position:relative;width:100%;max-width:760px;margin:0 auto;padding:0 0 9% 0}
+.sheet[data-kind=bot] .tg{display:block}
+.sheet[data-kind=bot] .rig,.sheet[data-kind=bot] .toggles{display:none}
+.tgf{background:#141312;padding:8px;border-radius:26px;box-shadow:0 40px 80px -40px rgba(20,19,18,.6)}
+.tgf img{display:block;width:100%;aspect-ratio:530/822;object-fit:cover;object-position:top;border-radius:18px;background:#0c0c0e}
+.tg-a{width:54%}
+.tg-b{position:absolute;right:0;bottom:0;width:44%;box-shadow:0 34px 60px -22px rgba(20,19,18,.65)}
+.sheet[data-kind=bot] .pages-row{grid-template-columns:repeat(4,112px)}
+.sheet[data-kind=bot] .pgb img{aspect-ratio:530/822;background:#0c0c0e}
+.phone{height:min(78vh,740px);aspect-ratio:375/812;padding:9px;border-radius:42px;background:var(--ink);box-shadow:0 40px 80px -40px rgba(20,19,18,.55)}
+.screen{width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--paper);position:relative}
+.screen svg{display:block;width:100%;height:100%}
+
+.lead{max-width:680px;margin:0 auto;padding:26px 24px 64px;min-height:calc(100% - 84px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.l-title{font:600 clamp(42px,4.8vw,72px)/1 var(--serif);letter-spacing:-.02em;margin:0}
+.k-price,.l-price{font:500 16px/1.4 var(--sans);margin:0}
+.k-price b,.l-price b{font-weight:600}
+.l-note{font:500 16px/1.5 var(--sans);color:var(--muted-ink);margin:0;max-width:46ch}
+.lead form{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px;margin-top:6px}
+.field{display:flex;flex-direction:column;gap:9px}
+.field.wide{grid-column:1/-1}
+.field > .lbl{color:var(--muted-ink)}
+.field input,.field textarea{font:500 16px/1.4 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(20,19,18,.4);
+  padding:8px 0;border-radius:0;outline:0;transition:border-color var(--t) var(--ease)}
+.field textarea{resize:vertical;min-height:84px}
+.field input:focus,.field textarea:focus{border-bottom-color:var(--accent-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.chips legend{padding:0;margin-bottom:9px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0}
+.chip span{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--rule-ink);transition:background-color var(--t) var(--ease),color var(--t) var(--ease),border-color var(--t) var(--ease)}
+.chip input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip input:focus-visible + span{outline:1px solid var(--accent-ink);outline-offset:3px}
+.consent{display:flex;gap:12px;align-items:flex-start;font:500 14px/1.45 var(--sans);color:var(--muted-ink)}
+.consent a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.consent input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--ink)}
+.send-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.status{font:500 14px/1.45 var(--sans);margin:0}
+.status.err{color:var(--accent-ink)}
+.status a,.l-direct a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.l-direct{font:500 14px/1.45 var(--sans);color:var(--muted-ink);margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.status a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- нажатие, отправка, появление ---------- */
+.box,.btn,.seg button,.chip span,.arrow,.pgb img{transition:background-color var(--t) var(--ease),color var(--t) var(--ease),border-color var(--t) var(--ease),outline-color var(--t) var(--ease),opacity var(--t) var(--ease),transform var(--t-fast) var(--ease)}
+.box:active,.btn:active,.seg button:active,.chip:active span,.arrow:active{transform:scale(.96)}
+.pgb:not(:disabled):active img{transform:scale(.98)}
+.btn:disabled{opacity:.55;pointer-events:none}
+.status.ok{display:flex;gap:12px;font-weight:600}
+.status.ok::before{content:"";flex:none;width:14px;height:1.5px;background:var(--accent);margin-top:.7em}
+@keyframes rise{from{opacity:0;translate:0 14px}}
+@keyframes fade{from{opacity:0}}
+.shelf,.flatlist{animation:fade .7s var(--ease) backwards}
+.tagline{animation:rise .7s var(--ease) .25s backwards}
+.top,.foot,.arrow,.hint{animation:fade .7s var(--ease) .5s backwards}
+
+/* ---------- запасной вариант без 3D ---------- */
+.flatlist{display:none}
+.flat body,.flat{overflow:auto}
+.flat .shelf,.flat .caption,.flat .arrow,.flat .play,.flat .cur,.flat .hint{display:none!important}
+.flat .tagline{position:static;transform:none;width:auto;max-width:560px;margin:0 auto;padding:96px 22px 0}
+.flat .flatlist{display:grid;gap:28px;padding:32px 22px 90px;max-width:560px;margin:0 auto;--h:min(120vw,620px);--ws:0px;--d:calc(var(--h)*.62)}
+.flat .foot{position:static;padding:0 22px 26px}
+.flatlist .card{position:relative;height:var(--h);width:var(--d);margin:0 auto;display:block;text-align:left}
+.flatlist .face{position:absolute;inset:0;top:0;left:0;transform:none;width:100%}
+
+/* ---------- телефон ---------- */
+@media (max-width:767px){
+  .top{height:64px;padding:0 16px}
+  .logo{font-size:16px}
+  .cta .full{display:none}.cta .short{display:inline}
+  .tagline{font-size:clamp(19px,3.4svh,24px);width:calc(100vw - 32px)}
+  .tagline span{font-size:13px;margin-top:8px}
+  .hint{display:block}
+  .c-title{font-size:26px}
+  .caption{top:calc(50% + var(--H)/2 + 24px)}
+  .arrow{top:calc(50% + var(--H)/2 + 26px)}
+  .arrow.prev{left:6px}.arrow.next{right:6px}
+  .foot{left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom))}
+  .foot .lbl,.foot.lbl{font-size:11px}
+  .sheet-top{height:64px}
+  .close{left:16px;top:21px}
+  .case{grid-template-columns:1fr;gap:28px;padding:8px 16px 44px;min-height:0}
+  .stagebox{order:-1;gap:16px}
+  .rig{padding:0 14% 8% 0}
+  .monitor{padding:6px 6px 8px;border-radius:10px}
+  .mon-bar{height:20px;padding:0 8px;gap:4px}
+  .mon-bar i{width:6px;height:6px}
+  .mon-addr{font-size:11px;margin-left:6px}
+  .mon-neck{height:16px}
+  .rig .phone{height:74%;padding:4px;border-radius:18px}
+  .rig .screen{border-radius:14px}
+  .toggles{gap:12px 20px}
+  .pages-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none;scroll-padding-inline:16px}
+  .pgb{flex:none;width:144px;scroll-snap-align:start}
+  .sheet[data-kind=bot] .pgb{width:96px}
+  .tgf{padding:5px;border-radius:18px}
+  .tgf img{border-radius:13px}
+  .k-title{font-size:42px}
+  .k-task{font-size:16px}
+  .lead{padding:12px 22px 48px;min-height:0;justify-content:flex-start}
+  .lead form{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <a class="logo" href="#" aria-label="NEXORA, на главную">NEXORA</a>
+    <button class="box lbl cta" type="button" data-open-form aria-label="Обсудить проект: открыть форму заявки"><span class="full">Обсудить проект</span><span class="short">Обсудить</span></button>
+  </header>
+
+
+  <h1 class="tagline">Делаем сайты, лендинги и Telegram-ботов <span>Сайты от <b>9&nbsp;000&nbsp;₽</b> · Telegram-боты от <b>5&nbsp;000&nbsp;₽</b></span></h1>
+
+  <section class="shelf" aria-label="Проекты" aria-roledescription="полка проектов">
+    <div class="plank" aria-hidden="true"></div>
+    <div class="stage"></div>
+  </section>
+
+  <div class="caption" aria-live="polite">
+    <div class="mask c-title"></div>
+    <div class="mask c-sub lbl"></div>
+    <div class="mask c-year"></div>
+  </div>
+
+  <button class="arrow prev" type="button" aria-label="Предыдущий проект"><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 1 L1 5 L5 9 M1 5 H17"/></svg></button>
+  <button class="arrow next" type="button" aria-label="Следующий проект"><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M13 1 L17 5 L13 9 M17 5 H1"/></svg></button>
+  <button class="play" type="button" aria-label="Смотреть проект"><span class="lbl">Смотреть</span></button>
+  <p class="hint lbl" aria-hidden="true">← Листайте полку →</p>
+
+  <div class="flatlist" aria-label="Проекты"></div>
+
+  <footer class="foot">
+    <span class="lbl">© NEXORA, 2026</span>
+    <nav class="lbl" aria-label="Связь"><a href="https://t.me/starik0911" target="_blank" rel="noopener" aria-label="Написать NEXORA в Telegram">Telegram</a></nav>
+  </footer>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" data-view="case">
+  <div class="sheet-top">
+    <button class="box lbl close" type="button" aria-label="Закрыть и вернуться к полке">Закрыть</button>
+    <span class="logo" aria-hidden="true">NEXORA</span>
+  </div>
+
+  <div class="case">
+    <div class="case-text">
+      <div class="m"><span class="lbl k-sub"></span></div>
+      <div class="m"><h2 class="k-title" id="sheet-title"></h2></div>
+      <div class="m"><span class="lbl k-meta"></span></div>
+      <div class="m"><p class="k-task"></p></div>
+      <div class="k-done"></div>
+      <div class="m"><p class="k-price"></p></div>
+      <div class="m"><div class="k-btns">
+        <a class="btn lbl k-url" href="#" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        <button class="btn fill lbl" type="button" data-want>Хочу так же</button>
+      </div></div>
+    </div>
+    <div class="stagebox">
+      <div class="rig" aria-hidden="true">
+        <div class="mon">
+          <div class="monitor"><div class="mon-bar"><i></i><i></i><i></i><span class="mon-addr"></span></div>
+            <div class="mon-screen"><img class="mon-shot" alt="" decoding="async" draggable="false"></div></div>
+          <div class="mon-neck"></div><div class="mon-base"></div>
+        </div>
+        <div class="phone"><div class="screen">
+        <svg viewBox="0 0 375 812" preserveAspectRatio="xMidYMin slice">
+          <defs>
+            <filter id="inkf" x="-200" y="-200" width="775" height="1212" filterUnits="userSpaceOnUse">
+              <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="t"/>
+              <feDisplacementMap in="SourceGraphic" in2="t" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <mask id="inkm" maskUnits="userSpaceOnUse" x="-200" y="-200" width="775" height="1212">
+              <g filter="url(#inkf)" fill="#fff">
+                <circle cx="119" cy="297" r="0"/><circle cx="269" cy="540" r="0"/><circle cx="198" cy="108" r="0"/>
+                <circle cx="71" cy="684" r="0"/><circle cx="316" cy="225" r="0"/><circle cx="206" cy="774" r="0"/><circle cx="182" cy="423" r="0"/>
+              </g>
+            </mask>
+          </defs>
+          <g mask="url(#inkm)"><image class="k-shot" x="0" y="0" width="375" height="812" preserveAspectRatio="xMidYMin slice"/></g>
+        </svg>
+      </div></div>
+      </div>
+      <div class="tg" aria-hidden="true">
+        <div class="tgf tg-a"><img alt="" decoding="async" draggable="false"></div>
+        <div class="tgf tg-b"><img alt="" decoding="async" draggable="false"></div>
+      </div>
+      <div class="toggles">
+        <div class="seg" role="group" aria-label="Тема сайта"><span class="lbl" aria-hidden="true">Тема</span><button type="button" data-th="dark">Тёмная</button><button type="button" data-th="light">Светлая</button></div>
+        <div class="seg" role="group" aria-label="Язык сайта"><span class="lbl" aria-hidden="true">Язык</span><button type="button" data-lg="ru">RU</button><button type="button" data-lg="en">EN</button><button type="button" data-lg="es">ES</button></div>
+      </div>
+    </div>
+    <div class="pages">
+      <div class="pages-head"><span class="lbl">Страницы сайта</span><span class="pages-note" hidden>В английской и испанской версиях показана главная</span></div>
+      <div class="pages-row"></div>
+    </div>
+  </div>
+
+  <div class="lead">
+    <div class="m"><h2 class="l-title" id="lead-title">Сделаем ваш сайт</h2></div>
+    <div class="m"><p class="l-note">Расскажите коротко, что нужно. Ответим в Telegram или по телефону, как вам удобнее.</p></div>
+    <div class="m"><p class="l-price"></p></div>
+    <form novalidate>
+      <div class="m field"><label class="lbl" for="f-name">Имя</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80"></div>
+      <div class="m field"><label class="lbl" for="f-contact">Telegram или телефон</label><input id="f-contact" name="contact" type="text" autocomplete="tel" required maxlength="80" placeholder="@username"></div>
+      <div class="m field wide"><fieldset class="chips"><legend class="lbl" style="color:var(--muted-ink)">Что нужно</legend>
+        <label class="chip"><input type="radio" name="need" value="site"><span class="lbl">Сайт</span></label>
+        <label class="chip"><input type="radio" name="need" value="landing"><span class="lbl">Лендинг</span></label>
+        <label class="chip"><input type="radio" name="need" value="bot"><span class="lbl">Бот</span></label>
+        <label class="chip"><input type="radio" name="need" value="other"><span class="lbl">Другое</span></label>
+      </fieldset></div>
+      <div class="m field wide"><label class="lbl" for="f-about">Пара слов о проекте</label><textarea id="f-about" name="about" rows="3" maxlength="1500"></textarea></div>
+      <div class="m field wide"><label class="consent"><input type="checkbox" name="consent" required><span>Согласен на обработку персональных данных для ответа на заявку по <a href="privacy.html" target="_blank" rel="noopener">политике</a>, в том числе на передачу ника Telegram в Telegram</span></label></div>
+      <div class="m field wide"><div class="send-row"><button class="btn fill lbl" type="submit">Отправить</button><p class="status" role="status"></p></div></div>
+      <div class="m field wide"><p class="l-direct">Или напишите сразу в <a href="https://t.me/starik0911" target="_blank" rel="noopener">Telegram</a></p></div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </form>
+  </div>
+</div>
+
+<div class="cur" aria-hidden="true"><span class="ring"></span><span class="dot"></span><span class="cl"></span></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ============ данные ============ */
+const FLL = {
+  title: 'FULL LIFE LAB', niche: 'Наставник и медиа', year: 2026, kind: 'site', real: true, type: 'Многостраничный сайт',
+  task: 'Личный бренд наставницы: услуги, клуб, медиа-шоу, заявки в Telegram.',
+  done: ['Дизайн с нуля в двух темах', 'Мобильная версия', 'RU / EN / ES', 'Формы заявок → Telegram', 'Анимация первого экрана'],
+  time: '2 недели'
+};
+/* Книжная полка: один настоящий проект — два тома FULL LIFE LAB и Telegram-бот, за подставкой свободное место */
+const PROJECTS = [
+  { ...FLL, id:'fll-dark', vol:'I', part:'Главная', theme:'Тёмная тема', tone:'dark',
+    shot:'shots/fll-dark.webp', shotMobile:'shots/fll-dark-375.webp', url:'https://fulllifelab.online' },
+  { ...FLL, id:'fll-light', vol:'II', part:'Главная', theme:'Светлая тема', tone:'light',
+    shot:'shots/fll-light.webp', shotMobile:'shots/fll-light-375.webp', url:'https://fulllifelab.online' },
+  { id:'kab', real:true, kind:'bot', title:'Кабанчик VPN', niche:'VPN-сервис', type:'Telegram-бот с мини-приложением',
+    mark:'TG', tag:'Telegram', part:'Мини-приложение', theme:'Telegram', tone:'ink mob', capt:'VPN-сервис · Telegram-бот',
+    task:'Подписка на VPN прямо в Telegram: выбрать срок, оплатить, подключиться и написать в поддержку, не выходя из мессенджера.',
+    done:['Мини-приложение из пяти разделов', 'Тарифы и оплата через ЮKassa', 'Бесплатный пробный период', 'Инструкции для iOS, Android, Windows и macOS', 'Реферальная программа: +7 дней за друга', 'Выбор языка и поддержка'],
+    shot:'shots/kab/home.webp', shotMobile:'shots/kab/home.webp', url:'https://t.me/kabanchik_vpn_bot' },
+  { id:'gz', real:true, kind:'bot', dir:'gz', title:'G&Z Store', niche:'Магазин одежды и обуви', type:'Telegram-бот для учёта',
+    mark:'TG', tag:'Telegram', part:'Учёт', theme:'Telegram', tone:'ink mob', capt:'Магазин одежды · бот учёта',
+    task:'Продавец одежды и обуви на Авито и в Telegram вёл продажи и склад вручную. Бот берёт учёт на себя: продажа в пару нажатий, остатки, доход и расход, прибыль.',
+    done:['Продажа со склада или под заказ (дроп)', 'Склад и приход товара', 'Доходы и расходы: бизнес и личные', 'Финансы: выручка, закупка, маржа, доля менеджера, чистая прибыль', 'Список и статистика продаж, удаление, выгрузка в Excel', 'Поставщики и доступ только по списку Telegram ID'],
+    screens:[['home','Меню'],['sales','Продажи'],['fin','Финансы'],['stock','Склад']],
+    rowLabel:'Экраны бота', note:'Бот в доработке. Показаны тестовые данные',
+    shot:'shots/gz/home.webp', shotMobile:'shots/gz/home.webp' },
+  { id:'yours', real:false, kind:'any', title:'Ваш проект', big:'Здесь будет ваш проект', type:'Сайт · лендинг · Telegram-бот', niche:'Свободное место на полке', year:'2026' },
+];
+/* подписи: у томов FULL LIFE LAB — номер тома, у бота — платформа; год показываем, только если он известен */
+PROJECTS.forEach(p => { if (!p.real) return;
+  p.mark ??= p.vol; p.tag ??= `Том ${p.vol}`; p.capt ??= `${p.niche} · ${p.theme.toLowerCase()}`;
+  p.yr = p.year ? `NEXORA · ${p.year}` : 'NEXORA'; });
+const N = PROJECTS.length;
+const SET = PROJECTS.filter(p => p.real).length;
+const TELEGRAM = 'https://t.me/starik0911'; // Telegram основателя, дан 2026-11-15
+
+/* ============ утилиты ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const mod = (a, n) => ((a % n) + n) % n;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = x => x * x * (3 - 2 * x);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+/* решение основателя (2026-11-15): анимации показываются всегда, системную настройку «уменьшить движение» не учитываем.
+   Вернуть учёт: const reduce = matchMedia('(prefers-reduced-motion: reduce)'); */
+const reduce = { matches: false };
+const fine = matchMedia('(pointer: fine)');
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+const SHEET_EASE = 'cubic-bezier(.76,0,.18,1)';
+const TILT_Z = -4;
+
+const flat = !CSS.supports('transform-style', 'preserve-3d') || (navigator.hardwareConcurrency || 4) <= 2 || /[?&]flat\b/.test(location.search);
+if (flat) document.documentElement.classList.add('flat');
+
+/* предзагрузка скриншотов */
+PROJECTS.forEach(p => { if (p.real) new Image().src = p.shot; });
+
+/* ============ разметка граней ============ */
+function spineHTML(p) {
+  if (!p.real) return `<div class="face sp ghost"><span class="sp-title">${esc(p.title)}</span><span class="sp-vol" aria-hidden="true">+</span></div>`;
+  return `<div class="face sp ${p.tone.split(' ')[0]}"><span class="sp-band"></span><span class="sp-title">${esc(p.title)}</span><span class="sp-vol">${p.mark}</span><span class="sp-band"></span></div>`;
+}
+function pageHTML(p) {
+  return `<div class="face pg"><span class="lbl">${p.yr}</span><span class="pg-t">${esc(p.title)}</span><span class="lbl">${p.tag} · ${esc(p.part)}</span></div>`;
+}
+function coverHTML(p) {
+  if (p.real) return `<div class="face cv ${p.tone}">
+      <div class="cv-row lbl"><span>${p.yr}</span><span class="cv-num">${p.tag}</span></div>
+      <div class="cv-title">${esc(p.title)}</div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="${p.shot}" alt="" draggable="false" decoding="async"></div>
+      <div class="cv-row lbl"><span>${esc(p.part)}</span><span>${esc(p.theme)}</span></div>
+    </div>`;
+  return `<div class="face cv ghost">
+      <div class="y-big">${esc(p.big)}</div>
+      <div class="y-niche lbl">${esc(p.type)}</div>
+      <span class="y-btn lbl">Заказать</span>
+    </div>`;
+}
+
+/* ============ элементы ============ */
+const app = $('#app'), shelf = $('.shelf'), stage = $('.stage'), sheet = $('.sheet');
+const play = $('.play'), cur = $('.cur'), curLabel = $('.cl', cur);
+const masks = { title: $('.c-title'), sub: $('.c-sub'), year: $('.c-year') };
+
+const label = p => p.real ? `${p.title}, ${p.tag}: ${p.part.toLowerCase()}, ${p.theme.toLowerCase()}` : 'Свободное место: заказать свой проект';
+const tapes = [];
+const bookend = document.createElement('div');
+if (!flat) {
+  bookend.className = 'bookend';
+  stage.append(bookend);
+  for (let v = 0; v < N; v++) {
+    const i = v, p = PROJECTS[i];
+    const el = document.createElement('div');
+    el.className = 'tape';
+    el.tabIndex = -1;
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', label(p));
+    el.innerHTML = spineHTML(p) + (p.real ? pageHTML(p) : '') + coverHTML(p);
+    stage.append(el);
+    const t = { el, v, i, sp: el.firstElementChild, cv: el.lastElementChild, pg: p.real ? el.children[1] : null, lift: 0, liftT: 0, r: 0, shown: true };
+    tapes.push(t);
+  }
+} else {
+  const list = $('.flatlist');
+  PROJECTS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'card';
+    b.setAttribute('aria-label', `${label(p)}: ${p.real ? 'смотреть проект' : 'заказать'}`);
+    b.innerHTML = coverHTML(p);
+    b.addEventListener('click', () => openSheet(p, b.firstElementChild, 0, b));
+    list.append(b);
+  });
+}
+
+/* ============ состояние ============ */
+let H = 0, ws = 0, d = 0, gap = 0, W = innerWidth, VH = innerHeight;
+let s = 0, T = 0;                          // начало полки: FULL LIFE LAB, тёмная тема
+let active = -1, dragging = false, isOpen = false, busy = false;
+let mx = W / 2, my = VH / 2, cx = mx, cy = my, hasMouse = false;
+let tiltX = 0, tiltY = 0, onCover = false;
+
+function measure() {
+  W = innerWidth; VH = innerHeight;
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;visibility:hidden;height:var(--H);width:1px';
+  document.body.append(probe);
+  H = probe.getBoundingClientRect().height; probe.remove();
+  ws = H * 0.17; d = H * 0.62; gap = H * 0.03;
+  stage.style.setProperty('--h', H + 'px');
+  stage.style.setProperty('--ws', ws + 'px');
+  stage.style.setProperty('--d', d + 'px');
+}
+const shelfCenterY = () => VH / 2;          // полка отцентрирована по экрану
+const B = r => Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) / 2 : Math.sign(r) * 0.5;
+const F = r => r * (ws + gap) + (d - ws + 1.6 * gap) * B(r);
+
+/* ============ подпись ============ */
+function swap(mask, text, dir, delay = 0) {
+  const span = document.createElement('span');
+  span.textContent = text;
+  const old = [...mask.children].filter(c => !c.dataset.leaving);
+  mask.append(span);
+  if (dir === 0) { old.forEach(o => o.remove()); [...mask.children].forEach(c => c !== span && c.remove()); return; }
+  const o = { duration: 600, easing: EASE, fill: 'both', delay };
+  span.animate([{ transform: `translateY(${dir * 105}%)` }, { transform: 'none' }], o);
+  old.forEach(c => {
+    c.dataset.leaving = '1';
+    const from = getComputedStyle(c).transform;
+    c.animate([{ transform: from === 'none' ? 'none' : from }, { transform: `translateY(${-dir * 105}%)` }], o).onfinish = () => c.remove();
+  });
+}
+function setActive(i, dir) {
+  if (i === active) return;
+  const dl = active < 0 ? 400 : 0;   /* первое появление: строки поднимаются после полки */
+  active = i;
+  const p = PROJECTS[i];
+  swap(masks.title, p.title, dir, dl);
+  swap(masks.sub, p.real ? `${p.tag} · ${p.part}` : p.type, dir, dl && dl + 60);
+  swap(masks.year, p.real ? p.capt : p.niche, dir, dl && dl + 120);
+  curLabel.textContent = play.firstElementChild.textContent = p.real ? 'Смотреть' : 'Заказать';
+  if (i) $('.hint').classList.add('gone');
+  play.setAttribute('aria-label', p.real ? `Открыть: ${p.title}, ${p.tag}` : 'Заказать свой проект');
+}
+/* ============ навигация ============ */
+/* края: за пределами полки — сопротивление, после отпускания — назад к краю */
+const LAST = N - 1;
+const fit = v => clamp(Math.round(v), 0, LAST);
+const rubber = v => v < 0 ? -.45 * (1 - Math.exp(v / .9)) : v > LAST ? LAST + .45 * (1 - Math.exp((LAST - v) / .9)) : v;
+function step(n) { if (!isOpen) T = fit(Math.round(T) + n); }
+function onTapeClick(t) {
+  if (suppressClick || isOpen) return;
+  if (Math.abs(t.r) < .5) openActive(t.el);
+  else T = t.v;
+}
+/* Попадание по коробке: в 3D-контексте Chrome отдаёт событие секции, а не грани,
+   поэтому ищем грань по спроецированному прямоугольнику, выше по z — первой */
+function hitTape(x, y) {
+  let best = null, bz = -1;
+  for (const t of tapes) {
+    if (!t.shown) continue;
+    const z = +t.el.style.zIndex || 0;
+    if (z <= bz) continue;
+    const face = Math.abs(t.r) < .5 ? t.cv : t.sp;
+    const b = face.getBoundingClientRect();
+    if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) { best = t; bz = z; }
+  }
+  return best;
+}
+let hovered = null;
+function setHovered(t) {
+  if (t === hovered) return;
+  if (hovered) hovered.liftT = 0;
+  hovered = t;
+  if (t) t.liftT = 1;
+}
+shelf.addEventListener('click', e => { const t = hitTape(e.clientX, e.clientY); if (t) onTapeClick(t); });
+function activeTape() {
+  let best = tapes[0];
+  for (const t of tapes) if (Math.abs(t.r) < Math.abs(best.r)) best = t;
+  return best;
+}
+function openActive(focusBack) {
+  if (isOpen || busy) return;
+  T = fit(T); s = T;
+  const t = activeTape();
+  openSheet(PROJECTS[t.i], t.pg || t.cv, TILT_Z, focusBack || t.el, t.pg ? t.cv : null);
+}
+
+$('.prev').addEventListener('click', () => step(-1));
+$('.next').addEventListener('click', () => step(1));
+play.addEventListener('click', () => openActive(play));
+$$('[data-open-form]').forEach(b => b.addEventListener('click', () => openSheet(null, b, 0, b)));
+
+/* колесо */
+let wheelTimer = 0;
+addEventListener('wheel', e => {
+  if (isOpen || flat) return;
+  e.preventDefault();
+  const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  T = clamp(T + delta / (ws + gap) * 0.5, -.35, LAST + .35);
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => { T = fit(T); }, 160);
+}, { passive: false });
+
+/* перетаскивание */
+let down = null, suppressClick = false;
+shelf.addEventListener('pointerdown', e => {
+  if (isOpen || e.button > 0) return;
+  down = { x: e.clientX, T0: T, id: e.pointerId };
+});
+addEventListener('pointermove', e => {
+  mx = e.clientX; my = e.clientY;
+  if (e.pointerType === 'mouse') { hasMouse = true; if (!flat) setHovered(isOpen || dragging ? null : hitTape(mx, my)); }
+  if (!down || e.pointerId !== down.id) return;
+  const dx = e.clientX - down.x;
+  if (!dragging && Math.abs(dx) > 5) { dragging = true; try { shelf.setPointerCapture(e.pointerId); } catch {} }
+  if (dragging) T = rubber(down.T0 - dx / (ws + gap));
+});
+function endDrag(e) {
+  if (!down || (e && e.pointerId !== down.id)) return;
+  if (dragging) { T = fit(T); suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); }
+  dragging = false; down = null;
+}
+addEventListener('pointerup', endDrag);
+addEventListener('pointercancel', endDrag);
+document.addEventListener('pointerleave', () => { hasMouse = false; setHovered(null); });
+
+/* клавиатура */
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && isOpen) { e.preventDefault(); requestClose(); return; }
+  if (isOpen) { if (e.key === 'Tab') trapFocus(e); return; }
+  if (flat) return;
+  const ae = document.activeElement;
+  const free = ae === document.body || ae === null || ae.classList.contains('tape') || ae === play;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  else if (e.key === 'Enter' && free && ae !== play) { e.preventDefault(); openActive(); }
+});
+
+/* ============ курсор ============ */
+function cursorState(target) {
+  if (!hasMouse) return '';
+  if (isOpen) return target && target.closest('button, a, label, input, textarea') ? 'btn ink' : 'ink';
+  if (onCover) return 'open';
+  if (hovered) return 'spine';
+  if (target && target.closest('button, a')) return 'btn';
+  return '';
+}
+let lastState = null, hoverTarget = null;
+addEventListener('pointerover', e => { hoverTarget = e.target; });
+
+/* ============ кадр ============ */
+let last = performance.now(), edgeAt = -1;
+/* появление: книги по очереди опускаются на полку, от активной к краям */
+let intro = !reduce.matches; const introAt = performance.now();
+const prevBtn = $('.prev'), nextBtn = $('.next');
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+
+  if (!flat) {
+    const k = dragging ? 18 : reduce.matches ? 9 : 5.2;
+    s += (T - s) * (1 - Math.exp(-k * dt));
+    if (Math.abs(T - s) < 1e-4) s = T;
+
+    const cyShelf = shelfCenterY();
+    onCover = hasMouse && !isOpen && Math.abs(T - s) < .3 && Math.abs(mx - W / 2) < .55 * d && Math.abs(my - cyShelf) < .55 * H;
+    let tyT, txT;
+    if (onCover) { tyT = clamp((mx - W / 2) / (.55 * d), -1, 1) * 9; txT = -clamp((my - cyShelf) / (H / 2), -1, 1) * 6; }
+    else { tyT = hasMouse ? (mx - W / 2) / W * 5 : 0; txT = 0; }
+    const kt = 1 - Math.exp(-7 * dt);
+    tiltY += (tyT - tiltY) * kt; tiltX += (txT - tiltX) * kt;
+
+    const kl = 1 - Math.exp(-12 * dt);
+    const limit = W / 2 + 1.5 * d;
+    if (intro && now - introAt > 2500) intro = false;
+    for (const t of tapes) {
+      const r = t.v - s;
+      t.r = r;
+      const x = F(r);
+      const vis = Math.abs(x) <= limit;
+      if (vis !== t.shown) { t.el.style.visibility = vis ? '' : 'hidden'; t.shown = vis; }
+      if (!vis) continue;
+      t.lift += ((Math.abs(r) > .5 ? t.liftT : 0) - t.lift) * kl;
+      const o = smooth(Math.max(0, 1 - Math.abs(r)));
+      let y = -o * .025 * H - t.lift * .045 * H;
+      if (intro) y -= Math.pow(1 - clamp((now - introAt - 120 - Math.abs(r) * 80) / 800, 0, 1), 3) * .07 * H;
+      t.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${(o * .2 * H).toFixed(2)}px) rotateZ(${(TILT_Z * o).toFixed(3)}deg) rotateX(${(tiltX * o).toFixed(3)}deg) rotateY(${(-90 * o + tiltY * o).toFixed(3)}deg)`;
+      t.el.style.zIndex = Math.round(100 - Math.abs(r) * 4);
+      t.sp.style.setProperty('--shade', (o * .55).toFixed(3));
+      t.cv.style.setProperty('--shade', ((1 - o) * .5).toFixed(3));
+    }
+
+    const bx = (F(SET - 1 - s) + F(SET - s)) / 2;
+    bookend.style.opacity = (clamp(Math.min(Math.abs(SET - 1 - s), Math.abs(SET - s)) - .25, 0, .6) / .6).toFixed(3);
+    bookend.style.transform = `translate3d(${bx.toFixed(2)}px,${(.22 * H).toFixed(2)}px,${(d / 2).toFixed(2)}px)`;
+    const ai = fit(s);
+    const ti = fit(T);
+    if (ti !== edgeAt) { edgeAt = ti; prevBtn.disabled = ti === 0; nextBtn.disabled = ti === LAST; }
+    if (ai !== active) setActive(ai, active < 0 ? (reduce.matches ? 0 : 1) : Math.sign(T - s) || 1);
+
+    const ps = (isOpen ? 0 : smooth(Math.max(0, 1 - Math.abs(T - s) * 3))) * (intro ? smooth(clamp((now - introAt - 700) / 400, 0, 1)) : 1);
+    play.style.left = (W / 2 - .5 * d - 6) + 'px';
+    play.style.top = (cyShelf + .36 * H) + 'px';
+    play.style.transform = `scale(${ps.toFixed(3)})`;
+    play.style.pointerEvents = ps > .5 ? '' : 'none';
+    play.classList.toggle('under', onCover);
+    for (const t of tapes) {
+      if (t.foot === undefined) t.foot = t.cv ? t.cv.querySelector('.cv-row:last-child') : null;
+      if (t.foot) t.foot.style.opacity = t.i === active ? (1 - ps).toFixed(3) : '';
+    }
+  }
+
+  if (fine.matches) {
+    const kc = 1 - Math.exp(-16 * dt);
+    cx += (mx - cx) * kc; cy += (my - cy) * kc;
+    cur.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+    const st = cursorState(hoverTarget);
+    if (st !== lastState) { cur.className = 'cur ' + st; lastState = st; }
+    cur.style.visibility = hasMouse ? '' : 'hidden';
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ============ лист: кейс и форма ============ */
+const kShot = $('.k-shot'), circles = $$('#inkm circle');
+const monShot = $('.mon-shot'), monScreen = $('.mon-screen');
+/* страницы сайта FULL LIFE LAB: ключ, название из меню сайта, адрес */
+const SITE_PAGES = [['home','Главная','/'],['about','Обо мне','/about/'],['services','Услуги и цены','/services/'],
+  ['media','Медиа-шоу','/media/'],['advertisers','Рекламодателям','/advertisers/']]; /* «Контакты» не показываем: там телефон, ФИО и ИНН заказчицы */
+const SITE_BASE = { dark:'https://fulllifelab.online', light:'https://fulllifelab.online' };
+const fv = { theme:'dark', lang:'ru', page:'home' };
+let monAnim = null, inkDone = false, caseP = null, leadFrom = '';
+/* экраны бота; пятый раздел, «Профиль», не показываем: в нём личные данные */
+const BOT_SCREENS = [['home','Главная'],['sub','Подписка'],['conn','Подключение'],['ref','Рефералы']];
+let bv = 'home', rowKind = '';
+const tgA = $('.tg-a img', sheet), tgB = $('.tg-b img', sheet);
+const botScreens = p => p.screens || BOT_SCREENS, botDir = p => p.dir || 'kab';
+function buildRow(kind, p) {
+  const key = kind === 'bot' ? 'bot:' + p.id : kind;
+  if (rowKind === key) return;
+  rowKind = key;
+  $('.pages-row', sheet).innerHTML = kind === 'bot'
+    ? botScreens(p).map(([k, l]) => `<button class="pgb" type="button" data-bs="${k}" aria-label="Показать экран «${l}»"><img src="shots/${botDir(p)}/${k}.webp" alt="" decoding="async" draggable="false"><span>${l}</span></button>`).join('')
+    : SITE_PAGES.map(([k, l]) => `<button class="pgb" type="button" data-pg="${k}" aria-label="Показать страницу «${l}»"><img alt="" decoding="async" draggable="false"><span>${l}</span></button>`).join('');
+  $('.pages-head .lbl', sheet).textContent = kind === 'bot' ? (p.rowLabel || 'Экраны мини-приложения') : 'Страницы сайта';
+}
+function applyBot(first) {
+  const S = botScreens(caseP), i = S.findIndex(x => x[0] === bv), next = S[(i + 1) % S.length][0];
+  $$('.pgb', sheet).forEach(b => b.setAttribute('aria-current', b.dataset.bs === bv));
+  [[tgA, bv], [tgB, next]].forEach(([img, k]) => {
+    img.src = `shots/${botDir(caseP)}/${k}.webp`;
+    if (!first && !reduce.matches) img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: EASE });
+  });
+}
+const fvSrc = dev => `shots/fll/${fv.theme}-${fv.lang}-${fv.page}-${dev}.webp`;
+const fvUrl = () => SITE_BASE[fv.theme] + (fv.lang === 'ru' ? SITE_PAGES.find(x => x[0] === fv.page)[2] : `/${fv.lang}/`);
+function applyView(first) {
+  $$('[data-th]', sheet).forEach(b => b.setAttribute('aria-pressed', b.dataset.th === fv.theme));
+  $$('[data-lg]', sheet).forEach(b => b.setAttribute('aria-pressed', b.dataset.lg === fv.lang));
+  $$('.pgb', sheet).forEach(b => {
+    const k = b.dataset.pg, img = b.firstElementChild, src = `shots/fll/thumb-${fv.theme}-${k}.webp`;
+    b.setAttribute('aria-current', k === fv.page);
+    b.disabled = fv.lang !== 'ru' && k !== 'home';
+    if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+  });
+  $('.pages-note', sheet).hidden = fv.lang === 'ru';
+  const name = SITE_PAGES.find(x => x[0] === fv.page)[1];
+  $('.mon-addr', sheet).textContent = `FULL LIFE LAB · ${name} · ${fv.lang.toUpperCase()}`;
+  const a = $('.k-url', sheet);
+  a.href = fvUrl();
+  a.setAttribute('aria-label', `Открыть сайт ${caseP.title}: ${name.toLowerCase()}, ${fv.theme === 'dark' ? 'тёмная' : 'светлая'} тема, ${fv.lang.toUpperCase()}, в новой вкладке`);
+  setMon(fvSrc('d'));
+  if (first) kShot.setAttribute('href', fvSrc('m'));
+  else swapPhone(fvSrc('m'));
+}
+function setMon(src) {
+  if (monAnim) { monAnim.cancel(); monAnim = null; }
+  monShot.dataset.want = src;
+  const img = new Image();
+  img.src = src;
+  img.decode().catch(() => {}).then(() => {
+    if (monShot.dataset.want !== src || !isOpen || !img.naturalWidth) return;
+    const had = monShot.getAttribute('src');
+    monShot.src = src; monShot.dataset.ratio = img.naturalHeight / img.naturalWidth;
+    if (!reduce.matches) monShot.animate([{ opacity: had ? .55 : 0 }, { opacity: 1 }], { duration: 400, easing: EASE });
+    runMon();
+  });
+}
+function runMon() {
+  if (monAnim) { monAnim.cancel(); monAnim = null; }
+  if (reduce.matches || !isOpen || !+monShot.dataset.ratio) return;
+  const dist = Math.max(0, monScreen.clientWidth * monShot.dataset.ratio - monScreen.clientHeight);
+  if (dist < 4) return;
+  monAnim = monShot.animate([{ transform: 'translateY(0px)' }, { transform: `translateY(${(-dist).toFixed(1)}px)` }],
+    { duration: Math.max(8000, dist * 9), delay: 1200, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+}
+function swapPhone(src) {
+  if (scrollAnim) { scrollAnim.cancel(); scrollAnim = null; }
+  kShot.setAttribute('height', '812');
+  kShot.setAttribute('preserveAspectRatio', 'xMidYMin slice');
+  kShot.setAttribute('href', src);
+  if (!reduce.matches) kShot.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: EASE });
+  if (inkDone) startScroll();
+}
+sheet.addEventListener('click', e => {
+  const th = e.target.closest('[data-th]'), lg = e.target.closest('[data-lg]'), pg = e.target.closest('.pgb'), bs = e.target.closest('[data-bs]');
+  if (bs) { if (bs.dataset.bs !== bv) { bv = bs.dataset.bs; applyBot(); sheet.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); } }
+  else if (th && th.dataset.th !== fv.theme) { fv.theme = th.dataset.th; applyView(); }
+  else if (lg && lg.dataset.lg !== fv.lang) { fv.lang = lg.dataset.lg; if (fv.lang !== 'ru') fv.page = 'home'; applyView(); }
+  else if (pg && !pg.disabled && pg.dataset.pg !== fv.page) {
+    fv.page = pg.dataset.pg; applyView();
+    sheet.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+  }
+});
+let monResize = 0;
+addEventListener('resize', () => { clearTimeout(monResize); monResize = setTimeout(() => { if (isOpen && sheet.dataset.view === 'case') runMon(); }, 200); });
+const BLOB_DELAY = [0, 85, 155, 210, 250, 295, 125];
+let opener = null, originEl = null, originTilt = 0, inkRaf = 0, scrollAnim = null;
+
+function fillCase(p) {
+  $('.k-sub', sheet).textContent = [p.tag, p.part, p.year].filter(Boolean).join(' · ');
+  $('.k-title', sheet).textContent = p.title;
+  $('.k-meta', sheet).textContent = [p.type, p.niche, p.time].filter(Boolean).join(' · ');
+  $('.k-price', sheet).innerHTML = p.kind === 'bot' ? `Похожий бот — от <b>${PRICE.bot}</b>` : `Похожий сайт — от <b>${PRICE.site}</b>`;
+  $('.k-task', sheet).textContent = p.task;
+  $('.k-done', sheet).innerHTML = `<div class="m"><span class="lbl">Что сделали</span></div>` +
+    p.done.map(x => `<div class="m"><span class="k-li">${esc(x)}</span></div>`).join('');
+  caseP = p;
+  sheet.dataset.kind = p.kind;
+  monShot.removeAttribute('src'); monShot.dataset.ratio = 0;
+  const a = $('.k-url', sheet), note = $('.pages-note', sheet);
+  buildRow(p.kind === 'bot' ? 'bot' : 'site', p);
+  if (p.kind === 'bot') {
+    kShot.removeAttribute('href');
+    a.hidden = !p.url;
+    if (p.url) { a.textContent = 'Открыть бота ↗'; a.href = p.url; a.setAttribute('aria-label', `Открыть бота ${p.title} в Telegram, в новой вкладке`); }
+    note.textContent = p.note || 'Раздел «Профиль» не показан: в нём личные данные'; note.hidden = false;
+    bv = 'home'; applyBot(true);
+    return;
+  }
+  a.hidden = false; a.textContent = 'Открыть сайт ↗';
+  note.textContent = 'В английской и испанской версиях показана главная';
+  fv.theme = p.tone.split(' ')[0]; fv.lang = 'ru'; fv.page = 'home';
+  monShot.removeAttribute('src'); monShot.dataset.ratio = 0;
+  applyView(true);
+}
+/* цены от основателя, 2026-11-15: сайты от 9 000 ₽, Telegram-боты от 5 000 ₽ */
+const PRICE = { site:'9&nbsp;000&nbsp;₽', landing:'9&nbsp;000&nbsp;₽', bot:'5&nbsp;000&nbsp;₽' };
+function showPrice() {
+  const v = $('input[name=need]:checked', sheet)?.value;
+  $('.l-price', sheet).innerHTML = v === 'bot' ? `Telegram-бот — от <b>${PRICE.bot}</b>`
+    : v === 'site' || v === 'landing' ? `${v === 'site' ? 'Сайт' : 'Лендинг'} — от <b>${PRICE[v]}</b>`
+    : `Сайты — от <b>${PRICE.site}</b>, Telegram-боты — от <b>${PRICE.bot}</b>`;
+}
+$$('input[name=need]', sheet).forEach(r => r.addEventListener('change', showPrice));
+const FORM_TITLE = { site:'Сделаем ваш сайт', landing:'Сделаем ваш лендинг', bot:'Сделаем вашего бота' };
+function fillForm(kind) {
+  const need = { site:'site', landing:'landing', bot:'bot' }[kind];
+  $('#lead-title').textContent = FORM_TITLE[kind] || 'Обсудим ваш проект';
+  $$('input[name=need]', sheet).forEach(r => { r.checked = r.value === need; });
+  showPrice();
+  const st = $('.status', sheet); st.textContent = ''; st.className = 'status';
+}
+function setView(view) {
+  sheet.dataset.view = view;
+  sheet.setAttribute('aria-labelledby', view === 'case' ? 'sheet-title' : 'lead-title');
+}
+
+/* прямоугольник лица коробки без наклона: центр из проекции, размер с учётом перспективы */
+function originRect(el, tilt) {
+  const r = el.getBoundingClientRect();
+  if (!tilt) return r;
+  const k = 2200 / (2200 - .2 * H);
+  const w = d * k, h = H * k, cxr = r.left + r.width / 2, cyr = r.top + r.height / 2;
+  return { left: cxr - w / 2, top: cyr - h / 2, right: cxr + w / 2, bottom: cyr + h / 2, width: w, height: h };
+}
+function insetOf(r) {
+  return `inset(${r.top.toFixed(1)}px ${(W - r.right).toFixed(1)}px ${(VH - r.bottom).toFixed(1)}px ${r.left.toFixed(1)}px round 3px)`;
+}
+function riseLines(baseDelay) {
+  const lines = $$(`.${sheet.dataset.view === 'case' ? 'case' : 'lead'} .m > *`, sheet);
+  lines.forEach((el, i) => {
+    el.getAnimations().forEach(a => a.cancel());
+    if (reduce.matches) return;
+    el.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }],
+      { duration: 650, delay: baseDelay + i * 35, easing: EASE, fill: 'both' });
+  });
+}
+function startInk() {
+  cancelAnimationFrame(inkRaf);
+  if (scrollAnim) { scrollAnim.cancel(); scrollAnim = null; }
+  kShot.style.transform = '';
+  const t0 = performance.now() + (reduce.matches ? -5000 : 380);
+  const tick = now => {
+    const el = now - t0;
+    circles.forEach((c, i) => {
+      const p = clamp((el - BLOB_DELAY[i]) / 1000, 0, 1);
+      c.setAttribute('r', (720 * (1 - Math.pow(1 - p, 3))).toFixed(1));
+    });
+    if (el < 1400) inkRaf = requestAnimationFrame(tick);
+    else { inkDone = true; startScroll(); }
+  };
+  inkRaf = requestAnimationFrame(tick);
+}
+function startScroll() {
+  if (reduce.matches) return;
+  const img = new Image(), want = kShot.getAttribute('href');
+  if (!want) return;
+  img.onload = () => {
+    if (!isOpen || sheet.dataset.view !== 'case' || kShot.getAttribute('href') !== want) return;
+    if (scrollAnim) scrollAnim.cancel();
+    const h = 375 * img.naturalHeight / img.naturalWidth;
+    kShot.setAttribute('height', h.toFixed(0));
+    kShot.setAttribute('preserveAspectRatio', 'none');
+    const dist = Math.max(0, h - 812);
+    scrollAnim = kShot.animate([{ transform: 'translateY(0px)' }, { transform: `translateY(${-dist}px)` }],
+      { duration: 24000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+  };
+  img.src = kShot.getAttribute('href');
+}
+function resetShot() {
+  if (scrollAnim) { scrollAnim.cancel(); scrollAnim = null; }
+  if (monAnim) { monAnim.cancel(); monAnim = null; }
+  inkDone = false;
+  cancelAnimationFrame(inkRaf);
+  kShot.setAttribute('height', '812');
+  kShot.setAttribute('preserveAspectRatio', 'xMidYMin slice');
+  circles.forEach(c => c.setAttribute('r', 0));
+}
+
+/* обложка поворачивается вокруг левого края — сгиба у корешка */
+const HINGE = a => `rotateY(90deg) translateZ(calc(var(--ws) / 2)) translateX(calc(var(--d) * -.5)) rotateY(${a}deg) translateX(calc(var(--d) * .5))`;
+let coverEl = null;
+function swingCover(el, open) {
+  el.getAnimations().forEach(a => a.cancel());
+  const k = [{ transform: HINGE(0) }, { transform: HINGE(-125) }];
+  return el.animate(open ? k : k.reverse(), { duration: reduce.matches ? 200 : 520, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
+}
+function openSheet(p, fromEl, tilt, focusBack, cover) {
+  if (isOpen || busy) return;
+  isOpen = true; busy = true;
+  opener = focusBack; originEl = fromEl; originTilt = tilt; coverEl = cover || null; leadFrom = '';
+  if (!(history.state && history.state.nxSheet)) history.pushState({ nxSheet: 1 }, '');
+  resetShot(); switching = false;
+  if (p && p.real) { fillCase(p); setView('case'); }
+  else { fillForm(p ? p.kind : null); setView('form'); }
+  sheet.scrollTop = 0;
+  app.inert = true;
+  const grow = () => {
+    const r = originRect(fromEl, tilt);
+    sheet.style.transformOrigin = `${(r.left + r.width / 2).toFixed(1)}px ${(r.top + r.height / 2).toFixed(1)}px`;
+    sheet.classList.add('on');
+    const anim = sheet.animate([
+      { clipPath: insetOf(r), transform: `rotate(${tilt}deg)` },
+      { clipPath: 'inset(0px 0px 0px 0px round 0px)', transform: 'rotate(0deg)' }
+    ], { duration: reduce.matches ? 450 : 850, easing: SHEET_EASE, fill: 'both' });
+    riseLines(reduce.matches ? 0 : 380);
+    if (sheet.dataset.view === 'case') startInk();
+    anim.onfinish = () => { busy = false; };
+    $('.close', sheet).focus({ preventScroll: true });
+  };
+  if (coverEl) { swingCover(coverEl, true); setTimeout(grow, reduce.matches ? 140 : 340); }
+  else grow();
+}
+function closeSheet() {
+  if (!isOpen || busy) return;
+  busy = true;
+  resetShot();
+  let el = originEl, tilt = originTilt;
+  if (el && !flat && (el.classList.contains('cv') || el.classList.contains('pg'))) { const t = activeTape(); el = (coverEl && t.pg) || t.cv; }
+  const r = originRect(el, tilt);
+  sheet.getAnimations().forEach(a => a.cancel());
+  sheet.style.transformOrigin = `${(r.left + r.width / 2).toFixed(1)}px ${(r.top + r.height / 2).toFixed(1)}px`;
+  const anim = sheet.animate([
+    { clipPath: 'inset(0px 0px 0px 0px round 0px)', transform: 'rotate(0deg)' },
+    { clipPath: insetOf(r), transform: `rotate(${tilt}deg)` }
+  ], { duration: reduce.matches ? 400 : 650, easing: SHEET_EASE, fill: 'both' });
+  anim.onfinish = () => {
+    sheet.classList.remove('on');
+    sheet.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    const done = () => { app.inert = false; isOpen = false; busy = false; if (opener) opener.focus({ preventScroll: true }); };
+    const c = coverEl; coverEl = null;
+    if (c) swingCover(c, false).onfinish = () => { c.getAnimations().forEach(a => a.cancel()); done(); };
+    else done();
+  };
+}
+$('.close', sheet).addEventListener('click', requestClose);
+/* открытая карточка — отдельный шаг в истории: кнопка и жест «Назад» закрывают её, а не уводят с сайта */
+function requestClose() {
+  if (!isOpen) return;
+  if (history.state && history.state.nxSheet) history.back(); else closeWhenReady();
+}
+function closeWhenReady() { if (!isOpen) return; if (busy) setTimeout(closeWhenReady, 50); else closeSheet(); }
+addEventListener('popstate', () => { if (isOpen) closeWhenReady(); });
+/* кейс → форма: кейс гаснет, форма поднимается построчно */
+let switching = false;
+$('[data-want]', sheet).addEventListener('click', () => {
+  if (switching || busy) return;
+  const go = () => {
+    if (!isOpen) return;
+    switching = false;
+    resetShot();
+    leadFrom = caseP ? caseP.title : '';
+    fillForm(caseP ? caseP.kind : 'site');
+    setView('form');
+    sheet.scrollTop = 0;
+    riseLines(0);
+    if (!reduce.matches) $('.lead', sheet).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: EASE });
+    $('#f-name').focus({ preventScroll: true });
+  };
+  if (reduce.matches) return go();
+  switching = true;
+  $('.case', sheet).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: EASE }).onfinish = go;
+});
+
+function trapFocus(e) {
+  const f = $$('button, a[href], input:not(.hp), textarea', sheet).filter(x => x.offsetParent !== null && !x.disabled);
+  if (!f.length) return;
+  const first = f[0], lastEl = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+  else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+}
+
+/* отправка заявки: только на свой /api/lead, никаких сторонних сервисов */
+const form = $('form', sheet);
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const st = $('.status', sheet), btn = $('[type=submit]', form);
+  const data = Object.fromEntries(new FormData(form));
+  if (!String(data.name || '').trim() || !String(data.contact || '').trim()) {
+    st.className = 'status err'; st.textContent = 'Укажите имя и контакт для ответа'; return;
+  }
+  if (!form.consent.checked) { st.className = 'status err'; st.textContent = 'Нужно согласие на обработку данных'; return; }
+  btn.disabled = true; btn.textContent = 'Отправляем…'; st.className = 'status'; st.textContent = '';
+  try {
+    const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: data.name.trim(), contact: data.contact.trim(), need: data.need || '', about: (data.about || '').trim(), from: leadFrom, website: data.website || '', consent: true }) });
+    if (res.status === 429) { st.className = 'status err'; st.innerHTML = `Слишком много заявок подряд. Напишите нам в <a href="${TELEGRAM}" target="_blank" rel="noopener">Telegram</a>`; return; }
+    if (!res.ok) throw new Error(res.status);
+    form.reset(); showPrice();
+    st.className = 'status ok'; st.textContent = 'Заявка отправлена. Мы свяжемся с вами по указанному контакту.';
+    if (!reduce.matches) st.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: EASE });
+  } catch {
+    st.className = 'status err';
+    if (TELEGRAM === '#') st.textContent = 'Не получилось отправить. Попробуйте ещё раз чуть позже';
+    else st.innerHTML = `Не получилось отправить, напишите нам в <a href="${TELEGRAM}" target="_blank" rel="noopener">Telegram</a>`;
+  } finally { btn.disabled = false; btn.textContent = 'Отправить'; }
+});
+
+/* ============ старт ============ */
+/* соцсети в подвале без настоящего адреса не показываем */
+{ const nav = $('.foot nav'); if ([...nav.querySelectorAll('a')].every(a => a.getAttribute('href') === '#')) nav.hidden = true; }
+measure();
+addEventListener('resize', measure);
+if (flat) { setActive(0, 0); }
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
